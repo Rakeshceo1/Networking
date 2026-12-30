@@ -1,0 +1,6 @@
+private/
+*.pcap
+*.pcapng
+*.etl
+*.log
+.env
