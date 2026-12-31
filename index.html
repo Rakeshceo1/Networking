@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cybersecurity Home Labs · Darsi Rakesh</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;background:#080f20;color:#eff5ff;font:17px/1.55 system-ui;padding:4vw}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header,small,b{font:bold 14px monospace;letter-spacing:.06em;color:#63ebcf}header{border-bottom:1px solid #29405a;padding-bottom:20px}a{color:#abdcff}h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.05em;line-height:1.06;margin:45px 0 12px}p{color:#bbcbe2}section{background:#101e36;border:1px solid #2a4365;border-radius:20px;padding:clamp(16px,3vw,32px);margin:32px 0}h2{margin:10px 0;font-size:clamp(23px,3vw,34px);line-height:1.2}img{width:100%;margin:16px 0;border-radius:12px}select,button{background:#203556;color:white;padding:12px;border:1px solid #547399;font:inherit;border-radius:9px;cursor:pointer;max-width:100%}button:hover,button[aria-pressed=true]{background:#63ebcf;color:#051328}label{display:grid;gap:6px;font-size:15px;flex:1;min-width:min(195px,100%)}option{background:#12233e}output{display:block;border-left:3px solid #65efd1;padding:16px;background:#071226;margin:20px 0;overflow-wrap:anywhere}code{color:#cebcff}footer{font-size:14px;color:#adc2df}nav{justify-content:start}summary{cursor:pointer}details{margin:18px 0}
+</style>
+<header><span>RD / NETWORK LABS</span><a href="https://github.com/Rakeshceo1/Cybersecurity-Home-Labs">GitHub ↗</a></header>
+<h1>Cybersecurity Home Labs</h1><p>By Darsi Rakesh · Follow a request from a Windows laptop to a Linux server.</p>
+<nav><a href="#routing">01 &nbsp; Choose a route</a><a href="#http">02 &nbsp; Read a request</a></nav>
+<section id="routing"><small>01 &nbsp; / &nbsp; WINDOWS · IPv4</small><h2>Wi-Fi or Ethernet?</h2>
+<p>Try a lower cost for Wi-Fi. Then choose a local destination to see when the address matters more than the cost.</p>
+<div class="row"><label>Network setup<select id="mode"><option>Two routers</option><option>One shared router</option></select></label><label>Destination<select id="dest"><option>8.8.8.8</option><option>192.168.1.50</option><option>192.168.2.50</option></select></label></div>
+<img id="net" src="two-routers.svg" alt="Laptop connected to two routers">
+<div class="row"><label>Wi-Fi total cost<select id="wifi"><option>35</option><option>5</option><option>50</option></select></label><label>Ethernet total cost<select id="eth"><option>10</option><option>5</option><option>50</option></select></label></div>
+<output id="res" aria-live="polite"></output>
+<details><summary>How does Windows decide?</summary><p>For these /24 local networks the first three numbers must match. A default route (/0) matches any IPv4 address. The most specific match wins first. When two matches are equally specific, compare their total costs. Each total is the route metric plus the interface metric.</p></details>
+<a href="https://github.com/Rakeshceo1/Cybersecurity-Home-Labs/tree/main/01-Network-Routing">Open the Windows guide ↗</a></section>
+<section id="http"><small>02 &nbsp; / &nbsp; LINUX · TCP 12345</small><h2>Why did the page return 404?</h2><p>The browser reached Python. Look at the requested path in the example log. Choose another path to see what changes.</p>
+<nav id="paths"><button>/)</button><button>/</button><button>/index.html</button><button>/favicon.ico</button></nav>
+<output id="log" aria-live="polite"></output><p id="reason"></p>
+<details><summary>What if there is no log entry?</summary><p>Check that Python is still running. Use the remote server address in your laptop browser. The address 127.0.0.1 always refers to the device running the browser or command.</p></details>
+<a href="https://github.com/Rakeshceo1/Cybersecurity-Home-Labs/tree/main/02-Web-Server">Open the Linux guide ↗</a></section>
+<footer>Interactive examples only. No packets are sent by these controls. No adapter settings are changed.</footer>
+<script>
+const el=id=>document.getElementById(id);
+function route(){
+const shared=el('mode').selectedIndex===1,d=el('dest'),pic=el('net');
+d.options[2].disabled=shared;if(shared&&d.selectedIndex===2)d.selectedIndex=0;
+pic.src=shared?'same-router.svg':'two-routers.svg';pic.alt=shared?'Both adapters connect to 192.168.1.1':'Wi-Fi connects to 192.168.1.1 and Ethernet connects to 192.168.2.1';
+const w=+el('wifi').value,e=+el('eth').value,local=d.selectedIndex>0,one=local&&!shared,win=one?d.selectedIndex===1:w<e;
+el('res').textContent=!one&&w===e?'Equal costs and matching prefixes. These values alone cannot predict a unique choice.':(win?'Wi-Fi':'Ethernet')+' → '+(local?d.value+' directly. ':'gateway '+(shared||win?'192.168.1.1':'192.168.2.1')+'. ')+(one?'The local /24 wins over the default /0, even at a higher cost.':'Both routes match /'+(local?'24':'0')+'. The lower cost wins.');
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=route);route();
+const buttons=[...document.querySelectorAll('#paths button')];function test(b){buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));const p=b.textContent,ok=['/','/index.html'].includes(p);el('log').textContent='"GET '+p+' HTTP/1.1" '+(ok?'200 OK':'404 File not found');el('reason').textContent=ok?'Python finds index.html and sends it to the browser.':p==='/)'?'The extra closing bracket asks for a file named ). Choose / to request the home page.':'The browser requested a tab icon. A missing icon does not stop the page from loading.'}buttons.forEach(b=>b.onclick=()=>test(b));test(buttons[0])
+</script></html>
