@@ -1,15 +1,17 @@
-# Cybersecurity Home Labs
+# Networking
 
 **Darsi Rakesh** • Windows networking and Linux web servers
 
 When a website fails to open, I start with two questions. Which path did the laptop choose? Did the request reach the server?
 
-![One laptop with two network paths to the same router](same-router.svg)
+![One laptop with two network paths to the same router](01-Network-Routing/same-router.svg)
 
 | Start here | What you will learn | Evidence |
 |---|---|---|
-| [01 · Network routing](01-Network-Routing/) | Predict whether Windows will choose Wi-Fi or Ethernet. Check the answer in PowerShell. | ARP cache reviewed. Six routing tests remain open. |
-| [02 · Remote web server deployment and HTTP analysis](02-Web-Server/) | Serve an HTML file on TCP port 12345 and read the server log to diagnose a 404. | Page opened after the URL was corrected. |
+| [01 · Network routing](01-Network-Routing/README.md) | Predict whether Windows will choose Wi-Fi or Ethernet. Check the answer in PowerShell. | ARP cache reviewed. Six routing tests remain open. |
+| [02 · Remote web server deployment and HTTP analysis](02-Web-Server/README.md) | Serve an HTML file on TCP port 12345 and read the server log to diagnose a 404. | Page opened after the URL was corrected. |
+
+[Practice reading HTTP logs](02-Web-Server/Practice.md) · [Record routing results](01-Network-Routing/worksheet.md)
 
 ## Try the examples
 
