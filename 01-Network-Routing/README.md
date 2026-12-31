@@ -4,17 +4,17 @@
 
 My laptop has two IP addresses. Which one will it use when I open a website?
 
-[PowerShell steps](../PowerShell.md) · [CMD alternative](../CMD.md) · [Six-test worksheet](../worksheet.md) · [ARP notes](../ARP.md)
+[PowerShell steps](PowerShell.md) · [CMD alternative](CMD.md) · [Six-test worksheet](worksheet.md) · [ARP notes](ARP.md)
 
 ## 1 · One shared router
 
-![Laptop and shared router](../same-router.svg)
+![Laptop and shared router](same-router.svg)
 
 Both adapters can point to the same gateway. The router usually translates either private IP to the same public IPv4 address. Check the **source IP and adapter** to tell which path Windows chose.
 
 ## 2 · Two different routers
 
-![Laptop with two gateways](../two-routers.svg)
+![Laptop with two gateways](two-routers.svg)
 
 Here Wi-Fi uses 192.168.1.1 and Ethernet uses 192.168.2.1. Check **NextHop** for the gateway. Different access points can still share one router.
 
@@ -51,6 +51,6 @@ DHCP can supply the IP address, subnet mask and gateway. Windows uses them to bu
 | B | 5 | 50 | Does Wi-Fi win? |
 | C | 50 | 5 | Does Ethernet win? |
 
-Use the [PowerShell guide](../PowerShell.md) to save your settings, run each test and restore the original values. The six measurements are pending. A VPN or different route costs can change the result. A router can remain reachable during an ISP outage, so failover is not guaranteed.
+Use the [PowerShell guide](PowerShell.md) to save your settings, run each test and restore the original values. The six measurements are pending. A VPN or different route costs can change the result. A router can remain reachable during an ISP outage, so failover is not guaranteed.
 
 [Windows metrics](https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-interface-metric) · [Find-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/find-netroute)
